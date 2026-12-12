@@ -104,6 +104,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .wahl input:checked + span { background: var(--merlot); color: var(--foam); }
 .wahl input:focus-visible + span { outline: 2px solid var(--espresso); outline-offset: 2px; }
 .wahl .aus { opacity: .55; text-decoration: line-through; }
+.wunsch { display: block; margin-bottom: 18px; }
+.wunsch textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; margin-top: 6px; border: 1px solid var(--merlot); background: #fff; color: var(--espresso); resize: vertical; }
+.fehler { color: var(--merlot); font-weight: 600; margin-top: -10px; }
 .menge { display: inline-flex; border: 1px solid var(--merlot); }
 .menge button { width: 44px; height: 44px; background: none; border: 0; font-size: 20px; color: var(--merlot); cursor: pointer; }
 .menge input { width: 54px; text-align: center; border: 0; background: transparent; font: inherit; color: var(--merlot); }
@@ -143,7 +146,7 @@ window.qalbKorb = (function () {
   }
   function hinzu(e) {
     var l = laden();
-    var g = l.filter(function (x) { return x.handle === e.handle && x.variante === e.variante; })[0];
+    var g = l.filter(function (x) { return x.handle === e.handle && x.variante === e.variante && (x.wunsch || '') === (e.wunsch || ''); })[0];
     if (g) g.menge += e.menge; else l.push(e);
     if (!speichern(l)) { toast('Der Warenkorb ist in diesem Browser nicht verfügbar. Nutze „Jetzt anfragen“.'); return; }
     zaehler();
@@ -171,7 +174,7 @@ window.qalbKorb = (function () {
 </section>
 <section class="abschnitt"><div class="breite">
   <h2>Unsere Produkte</h2>
-  <div class="raster"><a class="karte" href="p-mix-match-magnetische-lesezeichen-4er-set.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/mix-match-magnetische-lesezeichen-4er-set_1.jpg" alt="Mix&amp;Match: Magnetische Lesezeichen (4er Set)" loading="lazy"></div><h3>Mix&amp;Match: Magnetische Lesezeichen (4er Set)</h3><div class="preis">ab €6,00</div></a><a class="karte" href="p-mix-match-magnetische-lesezeichen-3er-set-kopie.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/mix-match-magnetische-lesezeichen-3er-set-kopie_1.jpg" alt="Mix&amp;Match: Magnetische Lesezeichen (2er Set)" loading="lazy"></div><h3>Mix&amp;Match: Magnetische Lesezeichen (2er Set)</h3><div class="preis">ab €3,00</div></a><a class="karte" href="p-magnetische-lesezeichen-ii.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/magnetische-lesezeichen-ii_1.jpg" alt="Magnetische Lesezeichen II" loading="lazy"></div><h3>Magnetische Lesezeichen II</h3><div class="preis">ab €4,50</div></a><a class="karte" href="p-magnetischelesezeichen-i.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/magnetischelesezeichen-i_1.jpg" alt="Magnetische Lesezeichen I" loading="lazy"></div><h3>Magnetische Lesezeichen I</h3><div class="preis">ab €4,50</div></a></div>
+  <div class="raster"><a class="karte" href="p-mix-match-magnetische-lesezeichen-4er-set.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/mix-match-magnetische-lesezeichen-4er-set_1.jpg" alt="qalb Lesezeichen" loading="lazy"></div><h3>qalb Lesezeichen</h3><div class="preis">ab €6,00</div></a><a class="karte" href="p-mix-match-magnetische-lesezeichen-3er-set-kopie.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/mix-match-magnetische-lesezeichen-3er-set-kopie_1.jpg" alt="Mix&amp;Match: qalb Lesezeichen (2er Set)" loading="lazy"></div><h3>Mix&amp;Match: qalb Lesezeichen (2er Set)</h3><div class="preis">ab €3,00</div></a><a class="karte" href="p-magnetische-lesezeichen-ii.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/magnetische-lesezeichen-ii_1.jpg" alt="Magnetische Lesezeichen II" loading="lazy"></div><h3>Magnetische Lesezeichen II</h3><div class="preis">ab €4,50</div></a><a class="karte" href="p-magnetischelesezeichen-i.html" data-kat="lesezeichen"><div class="foto"><img src="bilder/produkte/magnetischelesezeichen-i_1.jpg" alt="Magnetische Lesezeichen I" loading="lazy"></div><h3>Magnetische Lesezeichen I</h3><div class="preis">ab €4,50</div></a></div>
 </div></section>
 <div class="bild-voll" style="background-image:url(bilder/shop/IMG_6559.jpg)" role="img" aria-label="qalb Notizbuch und Lesezeichen"></div>
 <section class="abschnitt mitte"><div class="breite">

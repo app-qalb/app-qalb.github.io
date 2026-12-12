@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dhikr-Charm 6 · qalb</title>
+<title>Dhikr-Charm VI · qalb</title>
 <meta name="description" content="Unser Dhikr-Charm begleitet dich durch deinen Tag und lädt dich dazu ein, dir bewusst einen Moment für den Dhikr – das Gedenken Allahs – zu nehmen. M">
 <link rel="icon" href="bilder/shop/logo_icon.png">
 <style>
@@ -104,6 +104,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .wahl input:checked + span { background: var(--merlot); color: var(--foam); }
 .wahl input:focus-visible + span { outline: 2px solid var(--espresso); outline-offset: 2px; }
 .wahl .aus { opacity: .55; text-decoration: line-through; }
+.wunsch { display: block; margin-bottom: 18px; }
+.wunsch textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; margin-top: 6px; border: 1px solid var(--merlot); background: #fff; color: var(--espresso); resize: vertical; }
+.fehler { color: var(--merlot); font-weight: 600; margin-top: -10px; }
 .menge { display: inline-flex; border: 1px solid var(--merlot); }
 .menge button { width: 44px; height: 44px; background: none; border: 0; font-size: 20px; color: var(--merlot); cursor: pointer; }
 .menge input { width: 54px; text-align: center; border: 0; background: transparent; font: inherit; color: var(--merlot); }
@@ -143,7 +146,7 @@ window.qalbKorb = (function () {
   }
   function hinzu(e) {
     var l = laden();
-    var g = l.filter(function (x) { return x.handle === e.handle && x.variante === e.variante; })[0];
+    var g = l.filter(function (x) { return x.handle === e.handle && x.variante === e.variante && (x.wunsch || '') === (e.wunsch || ''); })[0];
     if (g) g.menge += e.menge; else l.push(e);
     if (!speichern(l)) { toast('Der Warenkorb ist in diesem Browser nicht verfügbar. Nutze „Jetzt anfragen“.'); return; }
     zaehler();
@@ -168,21 +171,21 @@ window.qalbKorb = (function () {
 
 <div class="breite"><div class="produkt">
   <div class="galerie">
-    <div class="gross"><img id="hauptbild" src="bilder/produkte/dhikr-charm-kopie_1.jpg" alt="Dhikr-Charm 6"></div>
+    <div class="gross"><img id="hauptbild" src="bilder/produkte/dhikr-charm-kopie_1.jpg" alt="Dhikr-Charm VI"></div>
     <div class="klein"><button type="button" class="aktiv" data-bild="bilder/produkte/dhikr-charm-kopie_1.jpg" aria-label="Bild 1"><img src="bilder/produkte/dhikr-charm-kopie_1.jpg" alt="" loading="lazy"></button><button type="button" class="" data-bild="bilder/produkte/dhikr-charm-kopie_2.jpg" aria-label="Bild 2"><img src="bilder/produkte/dhikr-charm-kopie_2.jpg" alt="" loading="lazy"></button></div>
   </div>
   <div>
     <p class="klein-text"><a href="produkte.html">Produkte</a></p>
-    <h1>Dhikr-Charm 6</h1>
+    <h1>Dhikr-Charm VI</h1>
     <div class="preis" id="preis">€9,00</div>
     <div class="klein-text">Kleinunternehmer gemäß § 19 UStG, keine Umsatzsteuer ausgewiesen, zzgl. 2,90 € Versand</div>
     
     
-    <div class="titel klein-text" style="margin-bottom:8px">Menge</div>
-    <div class="menge"><button type="button" id="minus" aria-label="Weniger">−</button><input id="menge" type="number" min="1" value="1" aria-label="Menge"><button type="button" id="plus" aria-label="Mehr">+</button></div>
+    
+    <div><div class="titel klein-text" style="margin-bottom:8px">Menge</div>
+    <div class="menge"><button type="button" id="minus" aria-label="Weniger">−</button><input id="menge" type="number" min="1" value="1" aria-label="Menge"><button type="button" id="plus" aria-label="Mehr">+</button></div></div>
     <button type="button" class="knopf hell anfrage" id="in-korb">In den Warenkorb</button>
-    <a class="knopf anfrage" style="margin-top:10px" id="anfrage" href="mailto:deqalb@outlook.de?subject=Anfrage%3A%20Dhikr-Charm%206&amp;body=Hallo%20qalb-Team%2C%0A%0Aich%20m%C3%B6chte%20gern%20Folgendes%20anfragen%3A%0A%0AProdukt%3A%20Dhikr-Charm%206%0AMenge%3A%201%0A%0AName%3A%0ALieferadresse%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Jetzt anfragen</a>
-    <div class="hinweis-box">So funktioniert’s: „Jetzt anfragen“ öffnet dein Mailprogramm mit einer Anfrage für dieses Produkt. Möchtest du mehrere Produkte anfragen, lege sie in den Warenkorb und sende die Anfrage von dort. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
+    <a class="knopf anfrage" style="margin-top:10px" id="anfrage" href="mailto:deqalb@outlook.de?subject=Anfrage%3A%20Dhikr-Charm%20VI&amp;body=Hallo%20qalb-Team%2C%0A%0Aich%20m%C3%B6chte%20gern%20Folgendes%20anfragen%3A%0A%0AProdukt%3A%20Dhikr-Charm%20VI%0AMenge%3A%201%0A%0AName%3A%0ALieferadresse%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Jetzt anfragen</a><div class="hinweis-box">So funktioniert’s: „Jetzt anfragen“ öffnet dein Mailprogramm mit einer Anfrage für dieses Produkt. Möchtest du mehrere Produkte anfragen, lege sie in den Warenkorb und sende die Anfrage von dort. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
     <div class="beschreibung"><p>Unser Dhikr-Charm begleitet dich durch deinen Tag und lädt dich dazu ein, dir bewusst einen Moment für den Dhikr – das Gedenken Allahs – zu nehmen.</p>
 <p>Mit liebevoll ausgewählten Perlen und einem integrierten Dhikr-Zähler verbindet er Funktionalität mit einem schlichten, ästhetischen Design.</p>
 <p>Ob an deiner Tasche, deinem Schlüsselbund oder einfach immer griffbereit – ein kleiner Begleiter für achtsame Momente.</p>
@@ -192,17 +195,26 @@ window.qalbKorb = (function () {
 </div></div>
 <script>
 (function () {
-  var titel = "Dhikr-Charm 6";
+  var titel = "Dhikr-Charm VI";
   var mail = "deqalb@outlook.de";
+  var wunschName = null;
   function variante() { var v = document.querySelector('input[name=variante]:checked'); return v ? v.value : null; }
+  function wunsch() { var w = document.getElementById('wunsch'); return w ? w.value.trim() : null; }
+  function wunschFehlt(e) {
+    if (!wunschName || wunsch()) { document.getElementById('wunsch-fehlt') && (document.getElementById('wunsch-fehlt').hidden = true); return false; }
+    if (e) e.preventDefault();
+    document.getElementById('wunsch-fehlt').hidden = false; document.getElementById('wunsch').focus();
+    return true;
+  }
   function aktualisieren() {
     var v = document.querySelector('input[name=variante]:checked');
     if (v) document.getElementById('preis').textContent = v.dataset.preis;
     var menge = Math.max(1, parseInt(document.getElementById('menge').value, 10) || 1);
     var text = ['Hallo qalb-Team,', '', 'ich möchte gern Folgendes anfragen:', '', 'Produkt: ' + titel]
       .concat(variante() ? ['Ausführung: ' + variante()] : [])
+      .concat(wunschName ? [wunschName + ': ' + (wunsch() || '')] : [])
       .concat(['Menge: ' + menge, '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
-    document.getElementById('anfrage').href = 'mailto:' + mail + '?subject=' +
+    var a = document.getElementById('anfrage'); if (a) a.href = 'mailto:' + mail + '?subject=' +
       encodeURIComponent('Anfrage: ' + titel) + '&body=' + encodeURIComponent(text);
   }
   document.querySelectorAll('input[name=variante]').forEach(function (r) { r.addEventListener('change', aktualisieren); });
@@ -210,9 +222,15 @@ window.qalbKorb = (function () {
   document.getElementById('minus').onclick = function () { m.value = Math.max(1, (parseInt(m.value, 10) || 1) - 1); aktualisieren(); };
   document.getElementById('plus').onclick = function () { m.value = (parseInt(m.value, 10) || 1) + 1; aktualisieren(); };
   m.addEventListener('input', aktualisieren);
-  document.getElementById('in-korb').onclick = function () {
+  var wf = document.getElementById('wunsch');
+  if (wf) wf.addEventListener('input', function () { aktualisieren(); if (wunsch()) document.getElementById('wunsch-fehlt').hidden = true; });
+  if (document.getElementById('anfrage')) document.getElementById('anfrage').addEventListener('click', wunschFehlt);
+  var korbKnopf = document.getElementById('in-korb');
+  if (korbKnopf) korbKnopf.onclick = function () {
+    if (wunschFehlt()) return;
     var v = document.querySelector('input[name=variante]:checked');
     qalbKorb.hinzu({ handle: "dhikr-charm-kopie", titel: titel, variante: variante(),
+      wunsch: wunsch(), wunschName: wunschName,
       menge: Math.max(1, parseInt(m.value, 10) || 1),
       preis: v ? v.dataset.preis : "\u20ac9,00", bild: "bilder/produkte/dhikr-charm-kopie_1.jpg",
       seite: "p-dhikr-charm-kopie.html" });

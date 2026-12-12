@@ -104,6 +104,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .wahl input:checked + span { background: var(--merlot); color: var(--foam); }
 .wahl input:focus-visible + span { outline: 2px solid var(--espresso); outline-offset: 2px; }
 .wahl .aus { opacity: .55; text-decoration: line-through; }
+.wunsch { display: block; margin-bottom: 18px; }
+.wunsch textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; margin-top: 6px; border: 1px solid var(--merlot); background: #fff; color: var(--espresso); resize: vertical; }
+.fehler { color: var(--merlot); font-weight: 600; margin-top: -10px; }
 .menge { display: inline-flex; border: 1px solid var(--merlot); }
 .menge button { width: 44px; height: 44px; background: none; border: 0; font-size: 20px; color: var(--merlot); cursor: pointer; }
 .menge input { width: 54px; text-align: center; border: 0; background: transparent; font: inherit; color: var(--merlot); }
@@ -150,7 +153,7 @@ window.qalbKorb = (function () {
   }
   function hinzu(e) {
     var l = laden();
-    var g = l.filter(function (x) { return x.handle === e.handle && x.variante === e.variante; })[0];
+    var g = l.filter(function (x) { return x.handle === e.handle && x.variante === e.variante && (x.wunsch || '') === (e.wunsch || ''); })[0];
     if (g) g.menge += e.menge; else l.push(e);
     if (!speichern(l)) { toast('Der Warenkorb ist in diesem Browser nicht verfügbar. Nutze „Jetzt anfragen“.'); return; }
     zaehler();
@@ -207,7 +210,7 @@ window.qalbKorb = (function () {
         '<button type="button" aria-label="Mehr">+</button></div><button type="button" class="korb-weg">Entfernen</button>';
       z.querySelector('img').src = x.bild;
       var t = z.querySelector('.korb-titel'); t.textContent = x.titel; t.href = x.seite;
-      z.querySelector('.korb-var').textContent = x.variante || '';
+      z.querySelector('.korb-var').textContent = [x.variante, x.wunsch ? (x.wunschName || 'Wunsch') + ': ' + x.wunsch : ''].filter(Boolean).join(' · ');
       var inp = z.querySelector('input'); inp.value = x.menge;
       var b = z.querySelectorAll('.menge button');
       function setzen(n) { var l2 = qalbKorb.laden(); l2[i].menge = Math.max(1, n); qalbKorb.speichern(l2); qalbKorb.zaehler(); zeichnen(); }
@@ -220,7 +223,7 @@ window.qalbKorb = (function () {
     document.getElementById('korb-summe').textContent = euro(summe);
     document.getElementById('korb-gesamt').textContent = euro(summe + 2.9);
     var zeilen = ['Hallo qalb-Team,', '', 'ich möchte gern Folgendes anfragen:', ''];
-    l.forEach(function (x) { zeilen.push('- ' + x.menge + ' × ' + x.titel + (x.variante ? ' (' + x.variante + ')' : '') + ' – ' + x.preis + ' pro Stück'); });
+    l.forEach(function (x) { zeilen.push('- ' + x.menge + ' × ' + x.titel + (x.variante ? ' (' + x.variante + ')' : '') + (x.wunsch ? ', ' + (x.wunschName || 'Wunsch') + ': ' + x.wunsch : '') + ' – ' + x.preis + ' pro Stück'); });
     zeilen = zeilen.concat(['', 'Zwischensumme: ' + euro(summe), 'Versand (pauschal): ' + euro(2.9), 'Gesamt: ' + euro(summe + 2.9), '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']);
     document.getElementById('korb-senden').href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Anfrage über den Warenkorb') + '&body=' + encodeURIComponent(zeilen.join('\n'));
   }
