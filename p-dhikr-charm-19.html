@@ -182,13 +182,14 @@ window.qalbKorb = (function () {
     <h1>Dhikr-Charm XIX</h1>
     <div class="preis" id="preis">€9,00</div>
     <div class="klein-text">Kleinunternehmer gemäß § 19 UStG, keine Umsatzsteuer ausgewiesen, zzgl. 2,90 € Versand</div>
+    <div class="klein-text" style="margin-top:4px">Die Versandkosten von 2,90 € gelten für übliche Bestellungen. Bei größeren Mengen oder größeren Produkten können sie abweichen. Verbindlich sind der Gesamtpreis und die Versandkosten in unserer Antwort auf deine Anfrage.</div>
     
     
     
     <div><div class="titel klein-text" style="margin-bottom:8px">Menge</div>
     <div class="menge"><button type="button" id="minus" aria-label="Weniger">−</button><input id="menge" type="number" min="1" value="1" aria-label="Menge"><button type="button" id="plus" aria-label="Mehr">+</button></div></div>
     <button type="button" class="knopf hell anfrage" id="in-korb">In den Warenkorb</button>
-    <a class="knopf anfrage" style="margin-top:10px" id="anfrage" href="mailto:deqalb@outlook.de?subject=Anfrage%3A%20Dhikr-Charm%20XIX&amp;body=Hallo%20qalb-Team%2C%0A%0Aich%20m%C3%B6chte%20gern%20Folgendes%20anfragen%3A%0A%0AProdukt%3A%20Dhikr-Charm%20XIX%0AMenge%3A%201%0A%0AName%3A%0ALieferadresse%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Jetzt anfragen</a><div class="hinweis-box">So funktioniert’s: „Jetzt anfragen“ öffnet dein Mailprogramm mit einer Anfrage für dieses Produkt. Möchtest du mehrere Produkte anfragen, lege sie in den Warenkorb und sende die Anfrage von dort. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
+    <a class="knopf anfrage" style="margin-top:10px" id="anfrage" href="mailto:deqalb@outlook.de?subject=Anfrage%3A%20Dhikr-Charm%20XIX&amp;body=Hallo%20qalb-Team%2C%0A%0Aich%20m%C3%B6chte%20gern%20Folgendes%20anfragen%3A%0A%0AProdukt%3A%20Dhikr-Charm%20XIX%0AMenge%3A%201%0A%0AName%3A%0ALieferadresse%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Jetzt anfragen</a><div class="hinweis-box">So funktioniert’s: „Jetzt anfragen“ öffnet dein Mailprogramm mit einer Anfrage für dieses Produkt, inklusive Preis, Versand und vorläufigem Gesamtpreis. Möchtest du mehrere Produkte anfragen, lege sie in den Warenkorb und sende die Anfrage von dort. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
     <div class="beschreibung"><p>Unser Dhikr-Charm begleitet dich durch deinen Tag und lädt dich dazu ein, dir bewusst einen Moment für den Dhikr – das Gedenken Allahs – zu nehmen.</p>
 <p>Mit liebevoll ausgewählten Perlen und einem integrierten Dhikr-Zähler verbindet er Funktionalität mit einem schlichten, ästhetischen Design.</p>
 <p>Ob an deiner Tasche, deinem Schlüsselbund oder einfach immer griffbereit – ein kleiner Begleiter für achtsame Momente.</p>
@@ -202,6 +203,8 @@ window.qalbKorb = (function () {
   var titel = "Dhikr-Charm XIX";
   var mail = "deqalb@outlook.de";
   var wunschName = null;
+  var grundpreis = 9.0, versand = 2.9;
+  function euro(x) { return '€' + x.toFixed(2).replace('.', ','); }
   function variante() { var v = document.querySelector('input[name=variante]:checked'); return v ? v.value : null; }
   function wunsch() { var w = document.getElementById('wunsch'); return w ? w.value.trim() : null; }
   function wunschFehlt(e) {
@@ -214,10 +217,15 @@ window.qalbKorb = (function () {
     var v = document.querySelector('input[name=variante]:checked');
     if (v) document.getElementById('preis').textContent = v.dataset.preis;
     var menge = Math.max(1, parseInt(document.getElementById('menge').value, 10) || 1);
+    var stueck = v ? parseFloat(v.dataset.wert) : grundpreis;
     var text = ['Hallo qalb-Team,', '', 'ich möchte gern Folgendes anfragen:', '', 'Produkt: ' + titel]
       .concat(variante() ? ['Ausführung: ' + variante()] : [])
       .concat(wunschName ? [wunschName + ': ' + (wunsch() || '')] : [])
-      .concat(['Menge: ' + menge, '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
+      .concat(['Menge: ' + menge, '',
+        'Preis: ' + menge + ' × ' + euro(stueck) + ' = ' + euro(stueck * menge),
+        'Versand (pauschal): ' + euro(versand),
+        'Gesamt (vorläufig): ' + euro(stueck * menge + versand),
+        '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
     var a = document.getElementById('anfrage'); if (a) a.href = 'mailto:' + mail + '?subject=' +
       encodeURIComponent('Anfrage: ' + titel) + '&body=' + encodeURIComponent(text);
   }

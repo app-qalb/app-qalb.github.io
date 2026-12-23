@@ -182,13 +182,14 @@ window.qalbKorb = (function () {
     <h1>Mix&amp;Match: qalb Lesezeichen (2er Set)</h1>
     <div class="preis" id="preis">€3,00</div>
     <div class="klein-text">Kleinunternehmer gemäß § 19 UStG, keine Umsatzsteuer ausgewiesen, zzgl. 2,90 € Versand</div>
+    <div class="klein-text" style="margin-top:4px">Die Versandkosten von 2,90 € gelten für übliche Bestellungen. Bei größeren Mengen oder größeren Produkten können sie abweichen. Verbindlich sind der Gesamtpreis und die Versandkosten in unserer Antwort auf deine Anfrage.</div>
     
-    <div class="wahl"><div class="titel">Material</div><label><input type="radio" name="variante" value="Nicht laminiert" data-preis="€3,00" checked><span class="">Nicht laminiert</span></label><label><input type="radio" name="variante" value="Laminiert" data-preis="€3,50"><span class="">Laminiert</span></label></div>
+    <div class="wahl"><div class="titel">Material</div><label><input type="radio" name="variante" value="Nicht laminiert" data-preis="€3,00" data-wert="3.0" checked><span class="">Nicht laminiert</span></label><label><input type="radio" name="variante" value="Laminiert" data-preis="€3,50" data-wert="3.5"><span class="">Laminiert</span></label></div>
     <label class="wunsch"><span class="titel klein-text">Deine Farbkombination</span><textarea id="wunsch" rows="2" maxlength="200" placeholder="Welche Farben möchtest du kombinieren?"></textarea></label><p id="wunsch-fehlt" class="klein-text fehler" hidden>Bitte trag zuerst ein: Deine Farbkombination.</p>
     <div><div class="titel klein-text" style="margin-bottom:8px">Menge</div>
     <div class="menge"><button type="button" id="minus" aria-label="Weniger">−</button><input id="menge" type="number" min="1" value="1" aria-label="Menge"><button type="button" id="plus" aria-label="Mehr">+</button></div></div>
     <button type="button" class="knopf hell anfrage" id="in-korb">In den Warenkorb</button>
-    <a class="knopf anfrage" style="margin-top:10px" id="anfrage" href="mailto:deqalb@outlook.de?subject=Anfrage%3A%20Mix%26Match%3A%20qalb%20Lesezeichen%20%282er%20Set%29&amp;body=Hallo%20qalb-Team%2C%0A%0Aich%20m%C3%B6chte%20gern%20Folgendes%20anfragen%3A%0A%0AProdukt%3A%20Mix%26Match%3A%20qalb%20Lesezeichen%20%282er%20Set%29%0AAusf%C3%BChrung%3A%20Nicht%20laminiert%0AMenge%3A%201%0A%0AName%3A%0ALieferadresse%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Jetzt anfragen</a><div class="hinweis-box">So funktioniert’s: „Jetzt anfragen“ öffnet dein Mailprogramm mit einer Anfrage für dieses Produkt. Möchtest du mehrere Produkte anfragen, lege sie in den Warenkorb und sende die Anfrage von dort. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
+    <a class="knopf anfrage" style="margin-top:10px" id="anfrage" href="mailto:deqalb@outlook.de?subject=Anfrage%3A%20Mix%26Match%3A%20qalb%20Lesezeichen%20%282er%20Set%29&amp;body=Hallo%20qalb-Team%2C%0A%0Aich%20m%C3%B6chte%20gern%20Folgendes%20anfragen%3A%0A%0AProdukt%3A%20Mix%26Match%3A%20qalb%20Lesezeichen%20%282er%20Set%29%0AAusf%C3%BChrung%3A%20Nicht%20laminiert%0AMenge%3A%201%0A%0AName%3A%0ALieferadresse%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Jetzt anfragen</a><div class="hinweis-box">So funktioniert’s: „Jetzt anfragen“ öffnet dein Mailprogramm mit einer Anfrage für dieses Produkt, inklusive Preis, Versand und vorläufigem Gesamtpreis. Möchtest du mehrere Produkte anfragen, lege sie in den Warenkorb und sende die Anfrage von dort. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
     <div class="beschreibung"><p>magnetic bookmarks. – Kleine Begleiter für deine Lieblingsseiten.</p>
 <p>Manche Worte möchte man festhalten. Manche Seiten immer wieder aufschlagen.</p>
 <p>Unsere magnetischen Lesezeichen verbinden minimalistisches Design mit bedeutungsvollen Worten und kleinen Erinnerungen für deinen Alltag.</p>
@@ -214,6 +215,8 @@ window.qalbKorb = (function () {
   var titel = "Mix&Match: qalb Lesezeichen (2er Set)";
   var mail = "deqalb@outlook.de";
   var wunschName = "Farbkombination";
+  var grundpreis = 3.0, versand = 2.9;
+  function euro(x) { return '€' + x.toFixed(2).replace('.', ','); }
   function variante() { var v = document.querySelector('input[name=variante]:checked'); return v ? v.value : null; }
   function wunsch() { var w = document.getElementById('wunsch'); return w ? w.value.trim() : null; }
   function wunschFehlt(e) {
@@ -226,10 +229,15 @@ window.qalbKorb = (function () {
     var v = document.querySelector('input[name=variante]:checked');
     if (v) document.getElementById('preis').textContent = v.dataset.preis;
     var menge = Math.max(1, parseInt(document.getElementById('menge').value, 10) || 1);
+    var stueck = v ? parseFloat(v.dataset.wert) : grundpreis;
     var text = ['Hallo qalb-Team,', '', 'ich möchte gern Folgendes anfragen:', '', 'Produkt: ' + titel]
       .concat(variante() ? ['Ausführung: ' + variante()] : [])
       .concat(wunschName ? [wunschName + ': ' + (wunsch() || '')] : [])
-      .concat(['Menge: ' + menge, '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
+      .concat(['Menge: ' + menge, '',
+        'Preis: ' + menge + ' × ' + euro(stueck) + ' = ' + euro(stueck * menge),
+        'Versand (pauschal): ' + euro(versand),
+        'Gesamt (vorläufig): ' + euro(stueck * menge + versand),
+        '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
     var a = document.getElementById('anfrage'); if (a) a.href = 'mailto:' + mail + '?subject=' +
       encodeURIComponent('Anfrage: ' + titel) + '&body=' + encodeURIComponent(text);
   }

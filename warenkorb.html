@@ -187,7 +187,7 @@ window.qalbKorb = (function () {
   <div class="korb-summe"><span>Zwischensumme</span><b id="korb-summe"></b></div>
   <div class="korb-summe" style="margin-top:0;font-size:17px"><span>Versand (pauschal)</span><span>€2,90</span></div>
   <div class="korb-summe" style="margin-top:6px;border-top:1px solid var(--rand);padding-top:10px"><span>Gesamt</span><b id="korb-gesamt"></b></div>
-  <p class="klein-text">Kleinunternehmer gemäß § 19 UStG, keine Umsatzsteuer ausgewiesen. Den endgültigen Betrag bestätigen wir dir mit dem Zahlungslink.</p>
+  <p class="klein-text">Kleinunternehmer gemäß § 19 UStG, keine Umsatzsteuer ausgewiesen. Die Versandkosten von 2,90 € gelten für übliche Bestellungen. Bei größeren Mengen oder größeren Produkten können sie abweichen. Verbindlich sind der Gesamtpreis und die Versandkosten in unserer Antwort auf deine Anfrage.</p>
   <a class="knopf anfrage" id="korb-senden" href="#">Anfrage senden</a>
   <div class="hinweis-box">„Anfrage senden“ öffnet dein Mailprogramm mit allen Produkten aus dem Warenkorb. Wir melden uns mit dem Gesamtpreis inklusive Versand, fragen deine Lieferadresse ab und schicken dir einen Zahlungslink.</div>
   <p style="margin-top:18px"><button type="button" class="knopf hell" id="korb-leeren">Warenkorb leeren</button></p>
@@ -227,7 +227,7 @@ window.qalbKorb = (function () {
     document.getElementById('korb-gesamt').textContent = euro(summe + 2.9);
     var zeilen = ['Hallo qalb-Team,', '', 'ich möchte gern Folgendes anfragen:', ''];
     l.forEach(function (x) { zeilen.push('- ' + x.menge + ' × ' + x.titel + (x.variante ? ' (' + x.variante + ')' : '') + (x.wunsch ? ', ' + (x.wunschName || 'Wunsch') + ': ' + x.wunsch : '') + ' – ' + x.preis + ' pro Stück'); });
-    zeilen = zeilen.concat(['', 'Zwischensumme: ' + euro(summe), 'Versand (pauschal): ' + euro(2.9), 'Gesamt: ' + euro(summe + 2.9), '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']);
+    zeilen = zeilen.concat(['', 'Zwischensumme: ' + euro(summe), 'Versand (pauschal): ' + euro(2.9), 'Gesamt (vorläufig): ' + euro(summe + 2.9), '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']);
     document.getElementById('korb-senden').href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Anfrage über den Warenkorb') + '&body=' + encodeURIComponent(zeilen.join('\n'));
   }
   document.getElementById('korb-leeren').onclick = function () { qalbKorb.speichern([]); qalbKorb.zaehler(); zeichnen(); };

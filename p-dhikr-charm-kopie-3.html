@@ -182,6 +182,7 @@ window.qalbKorb = (function () {
     <h1>Dhikr-Charm III</h1>
     <div class="preis" id="preis">€9,00</div>
     <div class="klein-text">Kleinunternehmer gemäß § 19 UStG, keine Umsatzsteuer ausgewiesen, zzgl. 2,90 € Versand</div>
+    <div class="klein-text" style="margin-top:4px">Die Versandkosten von 2,90 € gelten für übliche Bestellungen. Bei größeren Mengen oder größeren Produkten können sie abweichen. Verbindlich sind der Gesamtpreis und die Versandkosten in unserer Antwort auf deine Anfrage.</div>
     <p class="klein-text"><b>Derzeit ausverkauft.</b></p>
     
     
@@ -202,6 +203,8 @@ window.qalbKorb = (function () {
   var titel = "Dhikr-Charm III";
   var mail = "deqalb@outlook.de";
   var wunschName = null;
+  var grundpreis = 9.0, versand = 2.9;
+  function euro(x) { return '€' + x.toFixed(2).replace('.', ','); }
   function variante() { var v = document.querySelector('input[name=variante]:checked'); return v ? v.value : null; }
   function wunsch() { var w = document.getElementById('wunsch'); return w ? w.value.trim() : null; }
   function wunschFehlt(e) {
@@ -214,10 +217,15 @@ window.qalbKorb = (function () {
     var v = document.querySelector('input[name=variante]:checked');
     if (v) document.getElementById('preis').textContent = v.dataset.preis;
     var menge = Math.max(1, parseInt(document.getElementById('menge').value, 10) || 1);
+    var stueck = v ? parseFloat(v.dataset.wert) : grundpreis;
     var text = ['Hallo qalb-Team,', '', 'ich möchte gern Folgendes anfragen:', '', 'Produkt: ' + titel]
       .concat(variante() ? ['Ausführung: ' + variante()] : [])
       .concat(wunschName ? [wunschName + ': ' + (wunsch() || '')] : [])
-      .concat(['Menge: ' + menge, '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
+      .concat(['Menge: ' + menge, '',
+        'Preis: ' + menge + ' × ' + euro(stueck) + ' = ' + euro(stueck * menge),
+        'Versand (pauschal): ' + euro(versand),
+        'Gesamt (vorläufig): ' + euro(stueck * menge + versand),
+        '', 'Name:', 'Lieferadresse:', '', 'Viele Grüße']).join('\n');
     var a = document.getElementById('anfrage'); if (a) a.href = 'mailto:' + mail + '?subject=' +
       encodeURIComponent('Anfrage: ' + titel) + '&body=' + encodeURIComponent(text);
   }
