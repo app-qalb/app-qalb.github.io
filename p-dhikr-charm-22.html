@@ -67,6 +67,18 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 24px; }
 @media (max-width: 1000px) { .raster { grid-template-columns: repeat(2, 1fr); } .abschnitt h2 { font-size: 34px; } }
 .karte { text-decoration: none; color: var(--merlot); display: block; }
+.reihe-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.reihe-kopf h2 { margin-bottom: 0 !important; }
+.reihe-pfeile { display: flex; gap: 8px; }
+.reihe-pfeile button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--merlot); background: none;
+  color: var(--merlot); font-size: 24px; line-height: 1; cursor: pointer; font-family: inherit; }
+.reihe-pfeile button:hover { background: var(--merlot); color: var(--foam); }
+.reihe { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 24px) / 4); gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.reihe::-webkit-scrollbar { display: none; }
+.reihe .karte { scroll-snap-align: start; }
+@media (max-width: 1000px) { .reihe { grid-auto-columns: 42%; gap: 16px; } }
+@media (max-width: 600px) { .reihe { grid-auto-columns: 70%; } .reihe-pfeile { display: none; } }
 .karte .foto { aspect-ratio: 3 / 4; overflow: hidden; background: var(--vanilla); position: relative; }
 .karte .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .karte:hover .foto img { transform: scale(1.03); }
