@@ -119,6 +119,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .wahl input:checked + span { background: var(--merlot); color: var(--foam); }
 .wahl input:focus-visible + span { outline: 2px solid var(--espresso); outline-offset: 2px; }
 .wahl .aus { opacity: .55; text-decoration: line-through; }
+.wahl label.titel { display: block; }
+.wahl select.liste { font-family: inherit; font-size: 16px; color: var(--merlot); background: var(--white, #fff);
+  border: 1px solid var(--merlot); padding: 10px 40px 10px 14px; min-height: 44px; min-width: 220px; cursor: pointer;
+  appearance: none; -webkit-appearance: none; border-radius: 0;
+  background-image: linear-gradient(45deg, transparent 50%, var(--merlot) 50%), linear-gradient(135deg, var(--merlot) 50%, transparent 50%);
+  background-position: right 18px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat; }
 .wunsch { display: block; margin-bottom: 18px; }
 .wunsch textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; margin-top: 6px; border: 1px solid var(--merlot); background: #fff; color: var(--espresso); resize: vertical; }
 .fehler { color: var(--merlot); font-weight: 600; margin-top: -10px; }
@@ -217,7 +223,14 @@ window.qalbKorb = (function () {
   var wunschName = null;
   var grundpreis = 9.0, versand = 2.9;
   function euro(x) { return '€' + x.toFixed(2).replace('.', ','); }
-  function variante() { var v = document.querySelector('input[name=variante]:checked'); return v ? v.value : null; }
+  var liste = document.getElementById('variante-liste');
+  function wahlEl() { return liste ? liste.options[liste.selectedIndex] : document.querySelector('input[name=variante]:checked'); }
+  function variante() { var v = wahlEl(); return v ? v.value : null; }
+  function bildZeigen() {
+    var v = wahlEl(); if (!v || !v.dataset.bild) return;
+    document.getElementById('hauptbild').src = v.dataset.bild;
+    document.querySelectorAll('.klein button').forEach(function (x) { x.classList.toggle('aktiv', x.dataset.bild === v.dataset.bild); });
+  }
   function wunsch() { var w = document.getElementById('wunsch'); return w ? w.value.trim() : null; }
   function wunschFehlt(e) {
     if (!wunschName || wunsch()) { document.getElementById('wunsch-fehlt') && (document.getElementById('wunsch-fehlt').hidden = true); return false; }
@@ -226,7 +239,7 @@ window.qalbKorb = (function () {
     return true;
   }
   function aktualisieren() {
-    var v = document.querySelector('input[name=variante]:checked');
+    var v = wahlEl();
     if (v) document.getElementById('preis').textContent = v.dataset.preis;
     var menge = Math.max(1, parseInt(document.getElementById('menge').value, 10) || 1);
     var stueck = v ? parseFloat(v.dataset.wert) : grundpreis;
@@ -241,7 +254,8 @@ window.qalbKorb = (function () {
     var a = document.getElementById('anfrage'); if (a) a.href = 'mailto:' + mail + '?subject=' +
       encodeURIComponent('Anfrage: ' + titel) + '&body=' + encodeURIComponent(text);
   }
-  document.querySelectorAll('input[name=variante]').forEach(function (r) { r.addEventListener('change', aktualisieren); });
+  document.querySelectorAll('input[name=variante]').forEach(function (r) { r.addEventListener('change', function () { aktualisieren(); bildZeigen(); }); });
+  if (liste) liste.addEventListener('change', function () { aktualisieren(); bildZeigen(); });
   var m = document.getElementById('menge');
   document.getElementById('minus').onclick = function () { m.value = Math.max(1, (parseInt(m.value, 10) || 1) - 1); aktualisieren(); };
   document.getElementById('plus').onclick = function () { m.value = (parseInt(m.value, 10) || 1) + 1; aktualisieren(); };
@@ -252,11 +266,11 @@ window.qalbKorb = (function () {
   var korbKnopf = document.getElementById('in-korb');
   if (korbKnopf) korbKnopf.onclick = function () {
     if (wunschFehlt()) return;
-    var v = document.querySelector('input[name=variante]:checked');
+    var v = wahlEl();
     qalbKorb.hinzu({ handle: "dhikr-charm-kopie-3", titel: titel, variante: variante(),
       wunsch: wunsch(), wunschName: wunschName,
       menge: Math.max(1, parseInt(m.value, 10) || 1),
-      preis: v ? v.dataset.preis : "\u20ac9,00", bild: "bilder/produkte/dhikr-charm-kopie-3_1.jpg?v=81776e1f",
+      preis: v ? v.dataset.preis : "\u20ac9,00", bild: (v && v.dataset.bild) || "bilder/produkte/dhikr-charm-kopie-3_1.jpg?v=81776e1f",
       seite: "p-dhikr-charm-kopie-3.html" });
   };
   document.querySelectorAll('.klein button').forEach(function (b) {
